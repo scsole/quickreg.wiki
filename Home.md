@@ -1,5 +1,3 @@
-# Home
-
 Welcome to the QuickREG wiki! This page provides an overview of the project.
 
 ## Project structure
