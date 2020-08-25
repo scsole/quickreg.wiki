@@ -40,3 +40,9 @@ To stop all containers, run:
 ```bash
 docker-compose stop
 ```
+
+To view the logs from all containers
+
+```bash
+docker-compose logs -f [service]
+```
