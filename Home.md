@@ -13,7 +13,7 @@ for each of the following components.
 To simplify defining each container, we have a Docker Compose configuration
 file. This lets us build images and start up containers in a unified manner.
 
-As of writing this page, our compose file format is `3.7` which supports the
+As of writing this page, our compose file format is `3.8` which supports the
 Docker Engine releases from `19.03.0`. Your installed version can be checked
 using `docker --version`. This choice was somewhat arbitrary other than being
 the latest file format today, as we currently do not use parameters that are
