@@ -5,6 +5,7 @@
 ## Nginx
 
 - Expose `port` `80` for HTTP traffic
+- Expose `port` `8080` for HTTP traffic to the phpMyAdmin service
 - Tested by visiting [localhost:80](localhost:80) once the container is
   running.  This displayed the "Welcome to nginx" page with no additional
   configuration.
@@ -19,7 +20,7 @@
 ## PHP
 
 - Mounted volume at `/var/www/php`
-- Can use `docker-compose exec php bash` to check that volumes are correctly
+- Can use `docker-compose exec php ash` to check that volumes are correctly
   mounted with expected contents
 - By default, Docker Compose creates a *bridge* network. Each container can
   access each other by their private IP address. It may be worthwile providing
@@ -37,3 +38,10 @@
   specify a host mount point.
 - Initially tested by creating an empty `test` database and accessing it from a modified
   `index.php`.
+
+## phpMyAdmin
+
+- Tested by visiting [localhost:8080](localhost:8080) once the container is
+  running.  This displayed the "Welcome to nginx" page with no additional
+  configuration.
+
