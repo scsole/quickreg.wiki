@@ -17,21 +17,21 @@ data integrity as we can easily place a unique constraint against the
 
 ### `registrations`
 
-Column                   | Data Type     | Constraints
------------------------- | ------------- | -----------------------------------
-id                       | int           | AUTO_INCREMENT NOT NULL
-first_name               | varchar(255)  | NOT NULL
-last_name                | varchar(255)  | NOT NULL
-gender                   | enum('m','f') | NOT NULL
-dob                      | date          | NOT NULL
-club                     | varchar(255)  |
-email_address            | varchar(254)  | NOT NULL
-medical_conditions       | varchar(255)  |
-emergency_contact_name   | varchar(255)  | NOT NULL
-emergency_contact_number | varchar(40)   | NOT NULL
-registration_timestamp   | datetime      | NOT NULL
+Column                   | Data Type             | Constraints
+------------------------ | --------------------- | --------------------------------
+id                       | int UNSIGNED          | AUTO_INCREMENT NOT NULL
+first_name               | varchar(255)          | NOT NULL
+last_name                | varchar(255)          | NOT NULL
+gender                   | enum('female','male') | NOT NULL
+dob                      | date                  | NOT NULL
+club                     | varchar(255)          |
+email_address            | varchar(254)          | NOT NULL
+medical_conditions       | varchar(255)          |
+emergency_contact_name   | varchar(255)          | NOT NULL
+emergency_contact_number | varchar(40)           | NOT NULL
+registration_timestamp   | datetime              | NOT NULL
 
 Additional constraints
 
 - `PRIMARY KEY (id)`
-- `UNIQUE (first_name, last_name, dob)`
+- `uc_name_dob UNIQUE (first_name, last_name, dob)`
