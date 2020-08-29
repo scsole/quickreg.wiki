@@ -1,4 +1,3 @@
-# Development Notes
 
 - We have not used the `latest` tag to prevent breaking changes from causing
   unexpected behavior. Instead, image versions are always specified.

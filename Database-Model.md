@@ -1,4 +1,3 @@
-# Database Model
 
 The QuickReg database is designed to be reasonably flexible. Initially, the
 database is used to store race registrations. Further additions might include
