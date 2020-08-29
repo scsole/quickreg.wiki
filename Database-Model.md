@@ -1,17 +1,15 @@
 # Database Model
 
 The QuickReg database is designed to be reasonably flexible. Initially, the
-database is used to store registrations. Further additions might include
-login information so registered members can update their personal information
-or results for a complete race solution.
+database is used to store race registrations. Further additions might include
+login information so registered members can update their personal
+information; or results for a complete race solution.
 
 However, since this project aims to replace custom solutions that
 organization might already be using, it is likely that an existing member
 database will be migrated into this system. This could mean existing members
 will not have login information. For this reason, a separate `Logins` table
-would be used alongside a `Registrations` table. This also allows for tighter
-data integrity as we can easily place a unique constraint against the
-`Logins` foreign key.
+would be used alongside a `Registrations` table.
 
 ## Database Schema
 
