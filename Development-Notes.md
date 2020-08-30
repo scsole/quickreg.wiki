@@ -53,3 +53,17 @@
   running. This presents the phpMyAdmin login page, once logged in as root,
   tables were added to the test database. These tables could then be read from
   the test php page.
+
+## Public web pages
+
+Our public facing html pages are built using
+[Bootstrap](https://getbootstrap.com). As this project is designed to be
+deployed on an per event/organization basis, it is not heavily themed to make
+it easier to personalize.
+
+The registration numbers table can be searched using an input field. The
+filtering is performed using javascript locally. This is adequate for small
+databases where it is still 'fast' to iterate through all rows. As the
+project grows and more entries are expected this will create a suboptimal
+experience. Instead, the search should be replaced with a more efficient
+method that reduces the number results returned from the database.
