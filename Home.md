@@ -57,3 +57,9 @@ To view the logs from all containers:
 ```bash
 docker-compose logs -f [service]
 ```
+
+To start a basic shell inside a container:
+
+```bash
+docker-compose exec service sh
+```
