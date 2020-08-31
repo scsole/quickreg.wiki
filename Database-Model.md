@@ -7,8 +7,8 @@ information; or results for a complete race solution.
 However, since this project aims to replace custom solutions that
 organization might already be using, it is likely that an existing member
 database will be migrated into this system. This could mean existing members
-will not have login information. For this reason, a separate `Logins` table
-would be used alongside a `Registrations` table.
+will not have login information. For this reason, a separate `logins` table
+would be used alongside a `registrations` table.
 
 ## Database Schema
 
