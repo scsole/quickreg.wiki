@@ -1,58 +1,78 @@
 
-- We have not used the `latest` tag to prevent breaking changes from causing
-  unexpected behavior. Instead, image versions are always specified.
+- To prevent unexpected behaviour changes, we have not used the `latest` tag
+  with images. Instead, image versions are always specified.
 - To keep the project structure tidy, Docker related files are stored inside
-  the `.docker` directory
-- To minimize the size of downloads, we used Alpine linux based images where
+  the `.docker` directory with additional per container directories beneath it.
+- To minimize the size of downloads, we prefer Alpine linux based images where
   possible.
-
-## Nginx
-
-- Expose `port` `80` for public HTTP traffic
-- Expose `port` `8080` for HTTP traffic to the phpMyAdmin service
-- Tested by visiting [localhost](http://localhost) once the container is
-  running. This displayed the "Welcome to nginx" page with no additional
-  configuration.
-- Mounted config volume at `/etc/nginx/config.d`
-- Mounted volume at `/var/www/php`
-- Mounts are read only as the nginx container is only used to serve files
-  defined in our configuration.
-- Since the Nginx container tries to resolve the PHP container, it needs to be
-  started after the PHP container starts. Without the `depends_on` property,
-  it may start first, in which case it fails and the service never starts.
-
-## PHP
-
-- Mounted volume at `/var/www/php`
-- Can use `docker-compose exec php bash` to check that volumes are correctly
-  mounted with expected contents
 - By default, Docker Compose creates a *bridge* network. Each container can
   access each other by their private IP address. It may be worthwhile
   providing 'user-defined' bridges for better isolation. However, such a
   setup would become more complex to configure as the number of services
-  grow.
+  grow. Docker compose will resolve service names to their containers private
+  IP address when running.
+- We have only tested this project on Linux hosts. MacOS users may wish to use
+  the `delegated` configuration to mounted volumes for better performance.
+
+## Nginx
+
+- Exposed ports:
+  - `80` for public HTTP traffic
+  - `8080` for HTTP traffic to the phpMyAdmin console
+- Volumes:
+  - `/etc/nginx/config.d`: NGINX config files, read-only
+  - `/var/www/php`: Access to php and html files, read-only
+  - `/usr/src/phpmyadmin`: Named volume for use with phpMyAdmin, read-only
+- Mounts are read only as the NGINX should not be able to modify the website
+  contents or its service configuration.
+- Tested by visiting [localhost](http://localhost) once the container is
+  running. This displays the "Welcome to nginx" page with no configuration.
+- Since the Nginx container tries to resolve the PHP and phpMyAdmin container,
+  it must be started after these two containers. Without the `depends_on` property,
+  NGINX may start first, in which case the container fails to start.
+
+## PHP
+
+- Volumes:
+  - `/var/www/php`: Access to php files
+- Use `docker-compose exec php bash` to check that volumes are correctly
+  mounted with expected contents, and could ping the `mysql` container.
 - Used phpinfo (`echo "<?php phpinfo(); ?>" > ./src/index.php`) to verify the
-  base configuration of nginx and php containers.
+  base configuration of nginx and php containers. When visiting
+  [localhost](http://localhost) with an appropriate NGINX configuration, the
+  paged displayed the phpinfo page.
 - As with Nginx, this container must start after the MySQL container.
 
 ## MySQL
 
-- Mounted config file at `/etc/mysql/conf.d/my.cnf` This is also read only.
-- Mounted setup file at `/docker-entrypoint-initdb.d/db-setup.sql`. Setup
-  files in `docker-entrypoint-initdb.d` will only be executed if a database
-  does not already exist in the mounted volume.
-- Additionally, a `mysql-data` volume is required for persistent database
-  storage. This data should not be included in the repo which is why we do not
-  specify a host mount point.
-- Initially tested by creating an empty `test` database and accessing it from
-  a modified `index.php`.
+- Volumes:
+  - `/etc/mysql/conf.d/my.cnf`: MySQL configuration files, read-only
+  - `/docker-entrypoint-initdb.d/db-setup.sql`: Setup scripts, read-only
+  - `mysql-data`: Named volume for persistent database storage
+- All scripts in `docker-entrypoint-initdb.d` will only be executed if a database
+  does not already exist in the mounted volume. If the database schema is changed
+  the volume must be destroyed before the project is started.
+- Since the database can contains personal information it must not be included in
+  the repository. The `mysql-data` volume is used to prevent the database from
+  being destroyed every time the container is destroyed on a given host.
+- Tested by creating an database with some a table and example data. The contents can
+  be viewed with the following commands:
+
+```bash
+docker-compose exec mysql bash
+export MYSQL_PWD=insecure_root_pw
+mysql -u root # Then perform queries such as `SHOW databases;`
+```
 
 ## phpMyAdmin
 
+- Volumes:
+  - /usr/src/phpmyadmin: Named volume for persistent php storage
 - Tested by visiting [localhost:8080](http://localhost:8080) once the container is
   running. This presents the phpMyAdmin login page, once logged in as root,
   tables were added to the test database. These tables could then be read from
   the test php page.
+- This container depends on the MySQL container.
 
 ## Public web pages
 
